@@ -137,7 +137,8 @@ class AscendMultiHeadLatentAttention(MultiHeadLatentAttention):
                 self.mla_attn.layer_name]
         else:
             attn_metadata = forward_context.attn_metadata
-        output = self.mla_attn.impl.forward(hidden_states, kv_cache,
+        output = self.mla_attn.impl.forward(self.mla_attn.layer_name,
+                                            hidden_states, kv_cache,
                                             attn_metadata, need_gather_q_kv,
                                             output)
         output = output.view(-1, output_shape[-1])

@@ -22,10 +22,9 @@ from vllm.config import CacheConfig
 from vllm.distributed.parallel_state import GroupCoordinator
 
 from vllm_ascend.torchair.models.torchair_deepseek_v2 import (
-    TorchairDeepseekV2DecoderLayer, TorchairDeepseekV2ForCausalLM,
-    TorchairDeepseekV2MergedReplicatedLinear, TorchairDeepseekV2MLAAttention,
-    TorchairDeepseekV2MLP, TorchairDeepseekV2MoE,
-    TorchairDeepseekV2RowParallelLinear,
+    TorchairDeepseekV2DecoderLayer, TorchairDeepseekV2MergedReplicatedLinear,
+    TorchairDeepseekV2MLAAttention, TorchairDeepseekV2MLP,
+    TorchairDeepseekV2MoE, TorchairDeepseekV2RowParallelLinear,
     TorchairDeepseekV2RowParallelLinearReplaceAllreduce,
     TorchairDeepseekV2SiluAndMul)
 
@@ -310,4 +309,3 @@ def test_torchair_deepseek_v2_decoder_layer(mock_maybe_chunk_residual,
         model_config=vllm_config.model_config,
         quant_config=None)
     assert isinstance(layer.mlp, TorchairDeepseekV2MLP)
-

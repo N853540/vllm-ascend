@@ -97,7 +97,7 @@ jobs:
       # only run test on spec decode when the related code changed
       - name: Check for changes in Speculative Decode
         id: filter
-        uses: dorny/paths-filter@v2
+        uses: dorny/paths-filter@v3
         with:
           filters: |
             speculative_tests_changed:
